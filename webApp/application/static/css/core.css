@@ -1,0 +1,394 @@
+body {
+    background: #76b852; /* fallback for old browsers */
+    background: rgb(141,194,111);
+    background: linear-gradient(90deg, rgba(141,194,111,1) 0%, rgba(118,184,82,1) 50%);
+    font-family: "Arial", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;    
+  }
+
+.hidden
+{
+  visibility: hidden;
+}
+
+.visible
+{
+  visibility: visible;
+}
+
+  .core-page {
+    width: 900px;
+    height: 100%;
+    margin: auto;
+    background: white;
+    border-radius: 10px;
+  }
+
+  .text-primary-custom
+  {
+    width: 100%;
+    padding-top: 20px;
+    font-family: "Arial", sans-serif;
+    text-transform: uppercase;
+    font-size: 36px;
+    font-weight: bold;
+    color: #43A047;
+    display: flex;
+    align-items:center;
+    justify-content:center;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .text-secondary-custom
+  {
+    width: 90%;
+    max-height: 30px;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 20px;
+    font-family: "Arial", sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #43A047;
+    align-items:center;
+    justify-content:center;
+    text-align: center;
+    vertical-align: middle;
+    text-overflow: ellipsis;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .navigation_row
+{
+  width:100%;
+  height: 100px;
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  border-radius: 10px;
+}
+
+.menu_icon
+{
+  width:100px;
+  height: 100px;
+  left:0;
+  top:0;
+  background-color: #43A047;
+  background-image: url('../icon/menu_icon.png');
+  background-size: 80px, 90px;                     
+  background-repeat: no-repeat;
+  background-position: center center; 
+  cursor: pointer;
+  z-index: 5;
+  transition: 1.1s cubic-bezier(.36,-0.01,0,.77);
+}
+
+.menu_icon_back
+{
+  width: 100px;
+  height: 100px;
+  left:0;
+  top:0;
+  background-color: #43A047;
+  z-index: 4;
+}
+
+.menu_show
+{
+  margin-left: 0px;
+}
+
+.menu_close
+{
+  margin-left: -900px;
+}
+
+.rotated_90
+{
+  transform: rotate(90deg);
+}
+
+.rotated_0
+{
+  transform: rotate(0deg);
+}
+
+.menu_field
+{
+  width:800px;
+  height: 100px;
+  transition: 1.1s cubic-bezier(.36,-0.01,0,.77);
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  text-align: center;
+  vertical-align: middle;
+  column-count: 3;
+  column-gap: 50px;
+  background-color: #43A047;
+}
+
+.menu_item
+{
+  width: 100%;
+  font-family: "Arial", sans-serif;
+  text-transform: uppercase;
+  text-decoration: underline;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.menu_item:active{
+  font-size: 28px;
+}
+
+.row_decorator
+{
+  margin-left: 5%; 
+  margin-right: 5%; 
+  width: 90%;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.big_button
+{
+  width: 400px;
+}
+
+.small_button
+{
+  width: 200px;
+}
+
+.button_field
+{
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.main_file_button
+{
+  font-family: "Arial", sans-serif;
+  text-transform: uppercase;
+  outline: 0;
+  background: #43A047;
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.main_file_button:hover,.main_file_button:active{
+  background: #55cc5c;
+}
+
+.secondary_file_button
+{
+  font-family: "Arial", sans-serif;
+  text-transform: uppercase;
+  outline: 0;
+  background: #43A047;
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: bold;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.secondary_file_button:hover,.secondary_file_button:active {
+  background: #55cc5c;
+}
+
+.table_field
+{
+  height: 60%;
+  width:100%;
+  overflow:hidden;
+  overflow-y: scroll;
+}
+
+
+
+.date_text
+{
+  font-family: "Arial", sans-serif;
+  text-transform: uppercase;
+  outline: 0;
+  background: #55cc5c;
+  color: #FFFFFF;
+  width: 100%;
+  border: 0;
+  padding: 15px;
+
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 50px;
+}
+
+
+
+
+
+table {
+  width: 90%;
+  margin-left: 5%;
+  margin-right: 5%;
+  border-collapse: collapse;
+  border: 2px solid rgb(140 140 140);
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+caption {
+  caption-side: bottom;
+  padding: 10px;
+  font-weight: bold;
+}
+
+thead,
+tfoot {
+  background-color: rgb(228 240 245);
+}
+
+th,
+td {
+  border: 1px solid rgb(160 160 160);
+  padding: 10px 10px;
+  text-align: left;
+}
+
+td:last-of-type {
+  text-align: center;
+}
+
+tbody > tr:nth-of-type(even) {
+  background-color: rgb(237 238 242);
+}
+
+tfoot th {
+  text-align: right;
+}
+
+tfoot td {
+  font-weight: bold;
+}
+
+
+
+
+
+@property --progress-value {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --progress-bar-color: #cfd8dc;
+  --progress-value-color: #2196f3;
+  --progress-empty-color-h: 4.1;
+  --progress-empty-color-s: 89.6;
+  --progress-empty-color-l: 58.4;
+  --progress-filled-color-h: 122.4;
+  --progress-filled-color-s: 39.4;
+  --progress-filled-color-l: 49.2;
+}
+
+progress[value] {
+  display: block;
+  position: relative;
+  appearance: none;
+  width: 80%;
+  height: 6px;
+  border: 0;
+  --border-radius: 10px;
+  border-radius: var(--border-radius);
+  counter-reset: progress var(--progress-value);
+  --progress-value-string: counter(progress) '%';
+  --progress-max-decimal: calc(var(--value, 0) / var(--max, 0));
+  --progress-value-decimal: calc(var(--progress-value, 0) / var(--max, 0));
+  @supports selector(::-moz-progress-bar) {
+    --progress-value-decimal: calc(var(--value, 0) / var(--max, 0));
+  }
+  --progress-value-percent: calc(var(--progress-value-decimal) * 100%);
+  --progress-value-color: hsl(
+    calc((var(--progress-empty-color-h) + (var(--progress-filled-color-h) - var(--progress-empty-color-h)) * var(--progress-value-decimal)) * 1deg)
+    calc((var(--progress-empty-color-s) + (var(--progress-filled-color-s) - var(--progress-empty-color-s)) * var(--progress-value-decimal)) * 1%)
+    calc((var(--progress-empty-color-l) + (var(--progress-filled-color-l) - var(--progress-empty-color-l)) * var(--progress-value-decimal)) * 1%)
+  );
+  animation: calc(3s * var(--progress-max-decimal)) linear 0.5s 1 normal both progress;
+}
+
+progress[value]::-webkit-progress-bar {
+  background-color: var(--progress-bar-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+progress[value]::-webkit-progress-value {
+  width: var(--progress-value-percent) !important;
+  background-color: var(--progress-value-color);
+  border-radius: var(--border-radius);
+}
+
+progress[value]::-moz-progress-bar {
+  width: var(--progress-value-percent) !important;
+  background-color: var(--progress-value-color);
+  border-radius: var(--border-radius);
+}
+
+progress[value]::after {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --size: 32px;
+  width: var(--size);
+  height: var(--size);
+  position: absolute;
+  left: var(--progress-value-percent);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--progress-value-color);
+  border-radius: 50%;
+  content: attr(value);
+  content: var(--progress-value-string, var(--value));
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+@keyframes progress {
+	from {
+		--progress-value: 0;
+	} to {
+		--progress-value: var(--value);
+	}
+}

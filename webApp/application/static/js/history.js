@@ -1,0 +1,122 @@
+
+$(".custom-select").each(function() {
+    var classes = $(this).attr("class"),
+      id = $(this).attr("id"),
+      name = $(this).attr("name");
+    var template = '<div class="' + classes + '">';
+    template +=
+      '<span class="custom-select-trigger">' +
+      $(this).attr("value") +
+      "</span>";
+    template += '<div class="custom-options">';
+    $(this)
+      .find("option")
+      .each(function() {
+        template +=
+          '<span class="custom-option ' +
+          $(this).attr("class") +
+          '" data-value="' +
+          $(this).attr("value") +
+          '">' +
+          $(this).html() +
+          "</span>";
+      });
+    template += "</div></div>";
+  
+    $(this).wrap('<div class="custom-select-wrapper"></div>');
+    $(this).hide();
+    $(this).after(template);
+  });
+  $(".custom-option:first-of-type").hover(
+    function() {
+      $(this)
+        .parents(".custom-options")
+        .addClass("option-hover");
+    },
+    function() {
+      $(this)
+        .parents(".custom-options")
+        .removeClass("option-hover");
+    }
+  );
+  $(".custom-select-trigger").on("click", function() {
+    $("html").one("click", function() {
+      $(".custom-select").removeClass("opened");
+    });
+    $(this)
+      .parents(".custom-select")
+      .toggleClass("opened");
+    event.stopPropagation();
+  });
+  $(".custom-option").on("click", function() {
+    const name = $(this).text();
+    $(".custom-select-trigger").text(name);
+    document.getElementById("year_select").setAttribute("value", name);
+
+  $.ajax({
+          url: "/get_task_list/",
+          async: false,
+          dataType: "json",
+          data: {
+            "year": name,
+          },
+          success: (data) => {
+            task_list = data["year_user_tasks"];
+            table_field = document.getElementById('load_table');
+            table_field.innerHTML = "";
+            for (var i = 0; i < task_list.length; i++)
+            {
+              const element = document.createElement("div");
+              element.classList.add("row_main");
+              element.onclick = function() {gotoTask(task_list[i]["id"])};
+              element.textContent = task_list[i]["send_date"];
+              table_field.appendChild(element);
+            }
+          },
+          error: (data) => {
+          }
+      });      
+
+
+    $(this)
+      .parents(".custom-select-wrapper")
+      .find("select")
+      .val($(this).data("value"));
+    $(this)
+      .parents(".custom-options")
+      .find(".custom-option")
+      .removeClass("selection");
+    $(this).addClass("selection");
+    $(this)
+      .parents(".custom-select")
+      .removeClass("opened");
+    $(this)
+      .parents(".custom-select")
+      .find(".custom-select-trigger")
+      .text($(this).text());
+  });
+
+
+  
+
+function gotoTask(task_id)
+{
+  document.location.href+=task_id;
+}
+
+function loadToExcel(task_id, send_date)
+{
+  fetch('/get_excel_file/?' + new URLSearchParams({task_id: task_id}).toString()) // Replace with your actual Django URL
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = 'Статус_отправки_'+send_date+'_.xlsx'; // Suggested filename
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+            })
+            .catch(error => console.error('Error downloading workbook:', error));
+    }

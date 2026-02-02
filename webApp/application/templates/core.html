@@ -1,0 +1,56 @@
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MassMailSender</title>
+<link rel="stylesheet" href="{% static 'css/core.css' %}" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}">
+<link rel="shortcut icon" type="image/png" href="{% static 'icon/favicon.png' %}"/>
+</head>
+
+<body>
+    <div class="core-page">
+        <div class="navigation_row">
+            <div class="menu_icon_back"><div class="menu_icon rotated_0" onclick="menuButton()" id="menu_icon"></div></div>
+            <div class="menu_field menu_open" id="menu_field">
+                <div class="menu_item" onclick="gotomain()">Главная</div>
+                <div class="menu_item" onclick="gotohistory()">История</div>
+                <div class="menu_item" onclick="gotoexit()">Выйти</div>
+            </div>
+        </div>
+        <div class="row_decorator">
+            <div class="button_field big_button">
+                <button class="main_file_button" onclick="openFileDialog()">Выбрать файл</button>
+            </div>
+        </div>
+        <label class="text-secondary-custom hidden" id="file_name">File name</label>
+        <div class="row_decorator">
+        <div class="row" style="width:100%">
+            <div class="col p-0 button_field small_button">
+                <button class="secondary_file_button hidden" onclick="openSecFileDialog()" id="second_button">Доп. файлы</button>
+            </div>
+            <div class='col'></div>
+            <div class="col button_field small_button">
+                <button class="secondary_file_button hidden" onclick="loadFiles()" id="next_button">Загрузить</button>
+            </div>
+            <div class='col'></div>
+            <div class="col p-0 button_field small_button">
+                <button class="secondary_file_button hidden" onclick="sendMails()" id="send_button">Отправить</button>
+            </div>
+        </div>
+        </div>
+        <div class="table_field hidden" id="table_field">
+            <table id="load_table">
+
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="{% static "js/core.js"%}"></script>
+    <script src="{% static "js/ajax.js"%}"></script>
+</body>

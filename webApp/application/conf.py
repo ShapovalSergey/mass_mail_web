@@ -1,0 +1,6 @@
+alt7_email_address = 'alt7_email_address'
+alt7_password = 'alt7_password'
+alt9_email_address = 'alt9_email_address'
+alt9_password = 'alt9_password'
+alt2_email_address = 'alt2_email_address'
+alt2_password = 'alt2_password'

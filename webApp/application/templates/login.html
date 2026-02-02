@@ -1,0 +1,32 @@
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MassMailSender</title>
+<link rel="stylesheet" type="text/css" href="{% static 'css/login.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}">
+<link rel="shortcut icon" type="image/png" href="{% static 'icon/favicon.png' %}"/>
+</head>
+<div class="login-page">
+<div class="form">
+        <form class="login-form" method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="text-primary text-dark font-weight-bold">Введите логин</label>
+                <input type="text" class="form-control" name="username" placeholder="Логин">
+            </div>
+        
+            <br>
+            <div class="form-group">
+                <label class="text-primary text-dark font-weight-bold">Введите пароль</label>
+                <input type="password" class="form-control" name="password" placeholder="Пароль">
+            </div>
+        
+        
+            <br>
+            <button type="submit">Войти</button>
+            <a href="/keycloak_login/" class="keycloak_button">SSO</a>
+        </form>
+    </div>    
+  </div>

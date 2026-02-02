@@ -1,0 +1,59 @@
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MassMailSender</title>
+<link rel="stylesheet" href="{% static 'css/core.css' %}" type="text/css"/>
+<link rel="stylesheet" href="{% static 'css/history.css' %}" type="text/css"/>
+<link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}">
+<link rel="shortcut icon" type="image/png" href="{% static 'icon/favicon.png' %}"/>
+</head>
+
+<body>
+    <div class="core-page">
+        <div class="navigation_row">
+            <div class="menu_icon_back"><div class="menu_icon rotated_0" onclick="menuButton()" id="menu_icon"></div></div>
+            <div class="menu_field menu_open" id="menu_field">
+                <div class="menu_item" onclick="gotomain()">Главная</div>
+                <div class="menu_item" onclick="gotohistory()">История</div>
+                <div class="menu_item" onclick="gotoexit()">Выйти</div>
+            </div>
+        </div>
+        <div class="row_decorator">
+        <div class="row" style="width:100%; margin-top: 40px; margin-bottom:40px;  display: flex; align-items: center; ">
+            <div class="col p-0 m-0 button_field small_button">
+                <button class="secondary_file_button" onclick="loadToExcel('{{task_id}}', '{{send_date}}')" id="second_button">В excel</button>
+            </div>
+            <div class='col'></div>
+            <div class='col'></div>
+            <div class="col date_text">{{send_date}}</div>
+        </div>
+        </div>
+         <div class="row" style="width:90%; margin-left: 5%; display: flex; align-items: center; margin-bottom: 10px;">
+                  <div class="col-4" align="center">Номер документа</div>
+                  <div class='col-2' align="center">Номер договора</div>
+                  <div class='col-4' align="center">E-MAIL</div>
+                  <div class="col-2" align="center">Статус доставки</div>
+              </div>
+        <div class="table_field" id="table_field">
+            <div id="load_table">
+              {% for item in all_items %}
+              <div class="row border border-dark" style="width:90%; margin-left: 5%; margin-bottom: -1px;">
+                  <div class="col-4 border-end border-dark">{{item.document_number}}</div>
+                  <div class='col-2 border-end border-dark'>{{item.dogovor_number}}</div>
+                  <div class='col-4 border-end border-dark'>{{item.email}}</div>
+                  <div class="col-2 ">{{item.status}}</div>
+              </div>
+              {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="{% static "js/core.js"%}"></script>
+    <script src="{% static "js/ajax.js"%}"></script>
+    <script src="{% static "js/history.js"%}"></script>
+</body>

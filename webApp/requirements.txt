@@ -1,0 +1,9 @@
+pandas
+exchangelib
+datetime
+openpyxl
+channels
+daphne
+psycopg2
+django
+PYJwt
